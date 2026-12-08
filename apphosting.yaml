@@ -1,0 +1,20 @@
+# Firebase App Hosting config. App Hosting runs `npm run build`, then `npm start`,
+# which serves the prerendered dist/ folder on $PORT (see server.mjs).
+runConfig:
+  minInstances: 0
+  maxInstances: 2
+  concurrency: 80
+  cpu: 1
+  memoryMiB: 512
+
+env:
+  # Production domain, used for canonicals, schema, sitemap.xml, robots.txt and llms.txt.
+  - variable: VITE_SITE_URL
+    value: https://www.askmarketing.example   # TODO: your real domain
+    availability:
+      - BUILD
+  # Contact form endpoint (Formspree, Basin or your own API). Leave empty until ready.
+  # - variable: VITE_FORM_ENDPOINT
+  #   value: https://formspree.io/f/XXXXXXX
+  #   availability:
+  #     - BUILD

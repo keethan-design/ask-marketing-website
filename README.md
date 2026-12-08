@@ -118,6 +118,13 @@ Replace them with vector (SVG) exports from the original design files when avail
 
 ## Deployment
 
+### Firebase
+
+- **Firebase Hosting (recommended for this static site):** `npm run build`, then `firebase deploy --only hosting`. `firebase.json` serves `dist/` with trailing-slash URLs, `404.html` and long-lived asset caching. Run `firebase use --add` first to pick your project.
+- **Firebase App Hosting (Cloud Run):** works too. App Hosting runs `npm run build` then `npm start`, which serves `dist/` on `$PORT` via `server.mjs` (no dependencies). Set `VITE_SITE_URL` / `VITE_FORM_ENDPOINT` in `apphosting.yaml`.
+
+### Other hosts
+
 Upload `dist/` to any static host (Netlify, Vercel, Cloudflare Pages, S3 + CloudFront, Apache, Nginx).
 
 - Serve `404.html` for unknown paths (Netlify/Cloudflare do this automatically).
